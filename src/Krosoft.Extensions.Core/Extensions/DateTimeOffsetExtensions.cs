@@ -17,4 +17,16 @@ public static class DateTimeOffsetExtensions
     /// <returns>Début du mois, en UTC (décalage nul).</returns>
     public static DateTimeOffset StartOfMonth(this DateTimeOffset date)
         => new DateTimeOffset(new DateTime(date.Year, date.Month, 1)).ToUniversalTime();
+
+    /// <summary>
+    /// Renvoie minuit UTC du jour UTC de <paramref name="date" />.
+    /// </summary>
+    /// <remarks>
+    /// Le jour est lu en UTC, pas dans le décalage de <paramref name="date" /> : utilisable tel quel comme borne d'une
+    /// colonne <c>timestamptz</c> avec Npgsql.
+    /// </remarks>
+    /// <param name="date">Date de référence.</param>
+    /// <returns>Début du jour UTC (décalage nul).</returns>
+    public static DateTimeOffset StartOfUtcDay(this DateTimeOffset date)
+        => new DateTimeOffset(date.UtcDateTime.Date, TimeSpan.Zero);
 }

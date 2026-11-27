@@ -84,4 +84,38 @@ public class DateTimeOffsetExtensionsTests
         Check.That(result).IsEqualTo(ExpectedStartOfMonth(2026, 5));
         Check.That(result.ToLocalTime().DateTime).IsEqualTo(new DateTime(2026, 5, 1));
     }
+
+    [TestMethod]
+    public void StartOfUtcDay_DateUtc_RenvoieMinuitUtcDuJour()
+    {
+        var date = new DateTimeOffset(2026, 11, 27, 18, 45, 12, TimeSpan.Zero);
+
+        var result = date.StartOfUtcDay();
+
+        Check.That(result).IsEqualTo(new DateTimeOffset(2026, 11, 27, 0, 0, 0, TimeSpan.Zero));
+        Check.That(result.Offset).IsEqualTo(TimeSpan.Zero);
+    }
+
+    [TestMethod]
+    public void StartOfUtcDay_OffsetPositif_UtiliseLeJourUtc()
+    {
+        // 2026-04-01T00:30+02:00 correspond au 31 mars 22:30 UTC.
+        var date = new DateTimeOffset(2026, 4, 1, 0, 30, 0, TimeSpan.FromHours(2));
+
+        var result = date.StartOfUtcDay();
+
+        Check.That(result).IsEqualTo(new DateTimeOffset(2026, 3, 31, 0, 0, 0, TimeSpan.Zero));
+        Check.That(result.Offset).IsEqualTo(TimeSpan.Zero);
+    }
+
+    [TestMethod]
+    public void StartOfUtcDay_OffsetNegatif_UtiliseLeJourUtc()
+    {
+        // 2026-05-31T22:00-05:00 correspond au 1er juin 03:00 UTC.
+        var date = new DateTimeOffset(2026, 5, 31, 22, 0, 0, TimeSpan.FromHours(-5));
+
+        var result = date.StartOfUtcDay();
+
+        Check.That(result).IsEqualTo(new DateTimeOffset(2026, 6, 1, 0, 0, 0, TimeSpan.Zero));
+    }
 }
