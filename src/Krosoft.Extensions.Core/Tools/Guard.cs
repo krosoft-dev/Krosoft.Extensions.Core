@@ -69,4 +69,16 @@ public static class Guard
             throw new KrosoftTechnicalException($"La variable '{argumentName}' est vide ou non renseignée.");
         }
     }
+
+    /// <summary>
+    /// Vérifie que la chaîne ne dépasse pas <paramref name="maxLength" /> caractères. Une valeur <c>null</c> est acceptée.
+    /// </summary>
+    [SecuritySafeCritical]
+    public static void HasMaxLength(string argumentName, string? value, int maxLength)
+    {
+        if (value?.Length > maxLength)
+        {
+            throw new KrosoftTechnicalException($"La variable '{argumentName}' dépasse {maxLength} caractères.");
+        }
+    }
 }

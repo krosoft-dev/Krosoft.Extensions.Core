@@ -172,4 +172,30 @@ public class GuardTests
              .Throws<KrosoftTechnicalException>()
              .WithMessage("La variable 'id' est vide ou non renseignée.");
     }
+
+    [TestMethod]
+    public void HasMaxLength_ValeurTropLongue_LeveUneException()
+    {
+        var code = new string('x', 11);
+
+        Check.ThatCode(() => Guard.HasMaxLength(nameof(code), code, 10))
+             .Throws<KrosoftTechnicalException>()
+             .WithMessage("La variable 'code' dépasse 10 caractères.");
+    }
+
+    [TestMethod]
+    public void HasMaxLength_ValeurALaLongueurMaximale_NeLevePas()
+    {
+        var code = new string('x', 10);
+
+        Check.ThatCode(() => Guard.HasMaxLength(nameof(code), code, 10)).DoesNotThrow();
+    }
+
+    [TestMethod]
+    public void HasMaxLength_ValeurNulle_NeLevePas()
+    {
+        string? code = null;
+
+        Check.ThatCode(() => Guard.HasMaxLength(nameof(code), code, 10)).DoesNotThrow();
+    }
 }
